@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gluconeogenesis &amp; Blood Glucose Control &mdash; Lec 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=JetBrains+Mono:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0600;--s1:#110900;--s2:#150c00;
+  --border:#251500;--border2:#3a2000;
+  --text:#fde8c8;--dim:#3d2400;--mid:#8c5c20;
+  --amb:#f59e0b;--ora:#fb923c;--cyan:#22d3ee;
+  --green:#4ade80;--red:#f87171;--blue:#60a5fa;
+  --purple:#a78bfa;--rose:#f472b6;--lime:#a3e635;
+}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden;}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.page{max-width:980px;margin:0 auto;padding:48px 20px 90px;position:relative;z-index:1;}
+.header{text-align:center;margin-bottom:52px;animation:fadeUp .8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.lec-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--amb);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22);padding:6px 16px;border-radius:20px;margin-bottom:18px;}
+.lec-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--amb);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.header h1{font-size:clamp(20px,5vw,38px);font-weight:800;background:linear-gradient(135deg,#fde8c8,#f59e0b 40%,#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;line-height:1.15;}
+.header-sub{font-size:14px;color:var(--mid);margin-bottom:18px;}
+.header-line{display:flex;justify-content:center;align-items:center;gap:12px;}
+.hl{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--border2));}
+.hl.r{background:linear-gradient(90deg,var(--border2),transparent);}
+.header-line span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);}
+.nav-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:36px;justify-content:center;position:sticky;top:12px;z-index:100;animation:fadeUp .8s ease .1s both;}
+.tab-btn{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.8px;padding:8px 12px;border-radius:20px;border:1px solid var(--border2);background:rgba(10,6,0,.92);backdrop-filter:blur(12px);color:var(--mid);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tab-btn:hover{color:var(--text);border-color:var(--amb);}
+.tab-btn.active{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4);color:var(--amb);}
+.tab-btn.quiz-tab.active{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.4);color:var(--cyan);}
+.section{display:none;animation:fadeUp .4s ease both;}
+.section.active{display:block;}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--mid);background:var(--s2);border:1px solid var(--border2);padding:4px 10px;border-radius:6px;letter-spacing:1px;flex-shrink:0;}
+.section-head h2{font-size:clamp(15px,3vw,19px);font-weight:700;}
+.section-head .bar{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+.tree-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;transition:box-shadow .3s,border-color .3s;}
+.tree-card:hover{border-color:var(--border2);box-shadow:0 8px 32px rgba(0,0,0,.6);}
+.tree-card-head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:background .2s;}
+.tree-card-head:hover{background:rgba(255,255,255,.02);}
+.tree-card-head .title{display:flex;align-items:center;gap:8px;}
+.collapse-icon{font-size:12px;color:var(--dim);transition:transform .25s;font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+.tree-card.collapsed .collapse-icon{transform:rotate(-90deg);}
+.tree-body{overflow:hidden;max-height:5000px;transition:max-height .4s ease;}
+.tree-card.collapsed .tree-body{max-height:0;}
+.tree-wrap{padding:20px 24px;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;cursor:grab;}
+.tree-wrap:active{cursor:grabbing;}
+.tree{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:clamp(11px,1.8vw,13px);line-height:2.1;white-space:pre;color:var(--mid);display:inline-block;min-width:100%;}
+.tree .w{color:#fde8c8;font-weight:600;}.tree .a{color:var(--amb);font-weight:600;}.tree .g{color:var(--green);}.tree .r{color:var(--red);}.tree .b{color:var(--blue);}.tree .p{color:var(--purple);}.tree .y{color:#fde68a;}.tree .o{color:var(--ora);}.tree .c{color:var(--cyan);}.tree .l{color:var(--lime);}.tree .ros{color:var(--rose);}.tree .dim{color:var(--dim);font-size:11px;}
+.warn{background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.2);border-left:3px solid var(--red);border-radius:10px;padding:12px 16px;font-size:13px;color:#fca5a5;display:flex;gap:10px;align-items:flex-start;margin-top:14px;}
+.info-box{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-left:3px solid var(--amb);border-radius:10px;padding:12px 16px;font-size:13px;color:#fde68a;display:flex;gap:10px;align-items:flex-start;margin-top:14px;}
+.green-box{background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.18);border-left:3px solid var(--green);border-radius:10px;padding:12px 16px;font-size:13px;color:#86efac;display:flex;gap:10px;align-items:flex-start;margin-top:14px;}
+.cyan-box{background:rgba(34,211,238,.05);border:1px solid rgba(34,211,238,.18);border-left:3px solid var(--cyan);border-radius:10px;padding:12px 16px;font-size:13px;color:#a5f3fc;display:flex;gap:10px;align-items:flex-start;margin-top:14px;}
+.purple-box{background:rgba(167,139,250,.05);border:1px solid rgba(167,139,250,.18);border-left:3px solid var(--purple);border-radius:10px;padding:12px 16px;font-size:13px;color:#c4b5fd;display:flex;gap:10px;align-items:flex-start;margin-top:14px;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:28px 0;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0;}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin:16px 0;}
+@media(max-width:680px){.grid-3,.grid-4{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+.mini-card{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s;}
+.mini-card:hover{border-color:var(--border2);}
+.mini-card h5{font-size:12px;font-weight:700;margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+.mini-card p,.mini-card li{font-size:12.5px;color:var(--mid);line-height:1.7;}
+.mini-card ul{padding-left:14px;}
+.card-amb h5{color:var(--amb);}.card-cyan h5{color:var(--cyan);}.card-green h5{color:var(--green);}.card-red h5{color:var(--red);}.card-purple h5{color:var(--purple);}.card-blue h5{color:var(--blue);}.card-ora h5{color:var(--ora);}.card-lime h5{color:var(--lime);}.card-rose h5{color:var(--rose);}
+.cls-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0;}
+.cls-table th{background:rgba(245,158,11,.12);color:var(--amb);padding:10px 14px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;font-weight:700;}
+.cls-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:#e8c87a;vertical-align:top;line-height:1.6;}
+.cls-table tr:hover td{background:rgba(255,255,255,.015);}
+.flow{display:flex;flex-direction:column;gap:3px;margin:16px 0;}
+.flow-item{display:flex;align-items:center;gap:12px;}
+.flow-box{background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:10px 16px;font-size:12.5px;color:#e8c87a;flex:1;line-height:1.5;}
+.flow-arrow{color:var(--amb);font-size:16px;flex-shrink:0;font-weight:700;width:20px;text-align:center;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--amb);flex-shrink:0;}
+.exam-flag{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--red);background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);padding:3px 10px;border-radius:5px;margin-bottom:10px;letter-spacing:.5px;}
+.quiz-section-head{display:flex;align-items:center;gap:10px;margin:28px 0 16px;}
+.quiz-section-head span{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:3px 10px;border-radius:6px;letter-spacing:1px;}
+.quiz-section-head h3{font-size:15px;font-weight:700;color:var(--cyan);}
+.mcq-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:14px;}
+.mcq-q{padding:14px 18px;font-size:14px;font-weight:600;line-height:1.6;border-bottom:1px solid var(--border);}
+.mcq-q .qnum{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cyan);background:rgba(34,211,238,.12);padding:2px 8px;border-radius:6px;margin-right:8px;}
+.mcq-opts{padding:10px 14px 14px;}
+.mcq-opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:6px;cursor:pointer;border:1px solid transparent;transition:all .2s;font-size:13px;line-height:1.5;}
+.mcq-opt:hover{background:rgba(255,255,255,.03);border-color:var(--border2);}
+.mcq-opt.correct{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.4);color:#4ade80;}
+.mcq-opt.wrong{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.3);color:#f87171;}
+.mcq-opt.revealed-correct{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.25);color:#86efac;}
+.opt-letter{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;min-width:18px;flex-shrink:0;margin-top:1px;}
+.mcq-explain{padding:0 18px 14px;font-size:12.5px;color:var(--mid);line-height:1.6;border-top:1px solid var(--border);display:none;}
+.mcq-explain.show{display:block;padding-top:12px;}
+.mcq-explain .label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px;}
+.score-box{background:var(--s2);border:1px solid var(--border2);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.score-num{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--amb);}
+.score-label{font-size:13px;color:var(--mid);}
+.reset-btn{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:7px 16px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--mid);cursor:pointer;transition:all .2s;letter-spacing:1px;}
+.reset-btn:hover{border-color:var(--red);color:var(--red);}
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--amb),var(--ora));z-index:9999;transition:width .1s;}
+.scroll-top{position:fixed;bottom:28px;right:24px;width:40px;height:40px;border-radius:50%;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);color:var(--amb);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:200;}
+.scroll-top.visible{opacity:1;pointer-events:all;}
+.scroll-top:hover{transform:translateY(-3px);}
+.tg-bar{display:flex;justify-content:center;margin-top:60px;}
+.tg-btn{display:inline-flex;align-items:center;gap:10px;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);border-radius:14px;padding:14px 32px;text-decoration:none;color:#93c5fd;font-size:15px;font-weight:700;font-family:'Tajawal',sans-serif;transition:background .2s,transform .2s;}
+.tg-btn:hover{background:rgba(37,99,235,.2);transform:translateY(-2px);}
+@media(max-width:480px){.tree-wrap{padding:14px 10px;}.tab-btn{font-size:9px;padding:6px 8px;}.mcq-q{font-size:13px;}.mcq-opt{font-size:12px;}}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="progress-bar" id="progress"></div>
+<div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</div>
+<div class="page">
+
+<div class="header">
+  <div class="lec-tag"><span class="dot"></span>Biochemistry II &#183; 3rd Stage &#183; Lec 8</div>
+  <h1>Gluconeogenesis &amp; Control of Blood Glucose</h1>
+  <p class="header-sub">Substrates &#183; Three Bypass Enzymes &#183; Cori &amp; Alanine Cycles &#183; Hormones &#183; Clinical Aspects &#183; 32 MCQs</p>
+  <div class="header-line"><div class="hl"></div><span>Pyruvate Carboxylase &#183; PEPCK &#183; F-1,6-BPase &#183; G6Pase &#183; Cori Cycle &#183; Glucokinase &#183; Insulin</span><div class="hl r"></div></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active"   onclick="showTab('s1',this)">01 &#8212; Overview</button>
+  <button class="tab-btn"          onclick="showTab('s2',this)">02 &#8212; Substrates</button>
+  <button class="tab-btn"          onclick="showTab('s3',this)">03 &#8212; Three Bypasses</button>
+  <button class="tab-btn"          onclick="showTab('s4',this)">04 &#8212; Cori &amp; Alanine Cycles</button>
+  <button class="tab-btn"          onclick="showTab('s5',this)">05 &#8212; Hormonal Control</button>
+  <button class="tab-btn"          onclick="showTab('s6',this)">06 &#8212; Glucokinase &amp; Insulin</button>
+  <button class="tab-btn"          onclick="showTab('s7',this)">07 &#8212; Clinical Aspects</button>
+  <button class="tab-btn quiz-tab" onclick="showTab('s8',this)">&#129504; Full Quiz (32)</button>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S1: OVERVIEW                                                      -->
+<!-- ================================================================ -->
+<div class="section active" id="s1">
+  <div class="section-head"><div class="sec-num">01</div><h2>Overview &#8212; What, Why, and Where</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc1a">
+    <div class="tree-card-head" onclick="toggleCard('tc1a')">
+      <div class="title">&#9881;&#65039; <span>Definition &amp; Biological Importance</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">GLUCONEOGENESIS &#8212; CORE PRINCIPLES</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Definition:</span> Synthesis of glucose (or glycogen) from
+&#9474;     NON-CARBOHYDRATE precursors
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Tissues that can perform gluconeogenesis:</span>
+&#9474;     <span class="g">LIVER</span> (primary site) &#183; <span class="g">KIDNEY</span> (contributes ~40% in fasting)
+&#9474;     Small intestine enzymes present but physiological role unclear
+&#9474;     <span class="r">Muscle CANNOT release free glucose</span> (lacks glucose-6-phosphatase)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Why is it essential?</span>
+&#9474;     1. <span class="y">Brain</span>: cannot use any other fuel; anoxia &#8594; coma &#8594; death
+&#9474;     2. <span class="y">Erythrocytes</span>: no mitochondria; fully dependent on glycolysis
+&#9474;     3. Maintains TCA cycle intermediates when fatty acids supply acetyl-CoA
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Timing (after overnight fast):</span>
+&#9474;     ~50% from <span class="b">glycogenolysis</span> + ~50% from <span class="b">gluconeogenesis</span>
+&#9474;     As glycogen depletes &#8594; gluconeogenesis provides <span class="r">100%</span>
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Failure = FATAL:</span>
+      Hypoglycemia &#8594; brain dysfunction &#8594; coma &#8594; death</div></div></div>
+  </div>
+
+  <div class="grid-3">
+    <div class="mini-card card-amb">
+      <h5>LIVER</h5>
+      <p>Primary gluconeogenic organ<br>Releases free glucose to blood<br>Has G6Pase<br>Also processes lactate from muscle</p>
+    </div>
+    <div class="mini-card card-cyan">
+      <h5>KIDNEY</h5>
+      <p>~40% of total in fasting<br>More in prolonged starvation<br>Has G6Pase<br>Also has PEPCK</p>
+    </div>
+    <div class="mini-card card-red">
+      <h5>MUSCLE (Cannot)</h5>
+      <p>No glucose-6-phosphatase<br>Cannot release free glucose<br>Can only use glucose for self<br>Exports lactate and alanine instead</p>
+    </div>
+  </div>
+
+  <div class="info-box">&#9432; <span><strong>The three sources of blood glucose:</strong> dietary carbohydrates (absorbed via hepatic portal vein), glycogenolysis (glycogen stores), and gluconeogenesis. Galactose and fructose absorbed from diet are both readily converted to glucose in the liver before entering the general circulation.</span></div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Overview</h3></div>
+  <div id="mcq-s1"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S2: SUBSTRATES                                                    -->
+<!-- ================================================================ -->
+<div class="section" id="s2">
+  <div class="section-head"><div class="sec-num">02</div><h2>Gluconeogenic Substrates &#8212; What Feeds the Pathway?</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc2a">
+    <div class="tree-card-head" onclick="toggleCard('tc2a')">
+      <div class="title">&#127807; <span>Four Major Precursors &amp; Where They Enter</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">GLUCONEOGENIC SUBSTRATES &#8212; ENTRY POINTS</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">1. LACTATE</span>
+&#9474;     Source: skeletal muscle + erythrocytes (anaerobic glycolysis)
+&#9474;     Converted: Lactate &#8594; Pyruvate (by LDH in liver/kidney)
+&#9474;     Entry point: Pyruvate &#8594; gluconeogenesis pathway
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">2. GLUCOGENIC AMINO ACIDS</span>
+&#9474;     All amino acids EXCEPT Leucine and Lysine are glucogenic
+&#9474;     Transamination or deamination &#8594; TCA intermediates
+&#9474;     Entry points (depending on amino acid):
+&#9474;     <span class="y">Pyruvate:       </span> Ala &#183; Cys &#183; Gly &#183; Ser &#183; Thr &#183; Trp
+&#9474;     <span class="y">&#945;-ketoglutarate:</span> Glu &#183; Gln &#183; Arg &#183; His &#183; Pro
+&#9474;     <span class="y">Succinyl-CoA:  </span> Ile &#183; Met &#183; Val
+&#9474;     <span class="y">Fumarate:      </span> Phe &#183; Tyr
+&#9474;     <span class="y">Oxaloacetate:  </span> Asp &#183; Asn (DIRECT &#8594; most efficient)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">3. GLYCEROL</span>
+&#9474;     Source: lipolysis of triacylglycerols in adipose tissue
+&#9474;     Converted: Glycerol &#8594; Glycerol-3-phosphate &#8594; DHAP
+&#9474;     Entry point: directly into upper glycolysis (as DHAP)
+&#9474;     <span class="g">Location: ENTIRELY in CYTOSOL</span> (no mitochondrial step needed)
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">4. PROPIONATE</span>
+      Source: rumen metabolism of carbohydrates in ruminants
+      (minor in humans from odd-chain fatty acid oxidation)
+      Propionyl-CoA &#8594; methylmalonyl-CoA &#8594; <span class="c">Succinyl-CoA</span></div></div></div>
+  </div>
+
+  <div class="tree-card" id="tc2b">
+    <div class="tree-card-head" onclick="toggleCard('tc2b')">
+      <div class="title">&#129504; <span>Amino Acid Carbon Skeleton Routes &#8212; To Oxaloacetate via TCA</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">AMINO ACID &#8594; TCA &#8594; OXALOACETATE &#8594; GLUCONEOGENESIS</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Route 1: via &#945;-Ketoglutarate</span>
+&#9474;     Glu &#183; Gln &#183; Arg &#183; His &#183; Pro &#8594; &#945;-ketoglutarate &#8594; TCA
+&#9474;     &#8594; &#8594; Oxaloacetate (via succinate &#8594; fumarate &#8594; malate &#8594; OAA)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Route 2: via Succinyl-CoA</span>
+&#9474;     Ile &#183; Met &#183; Val &#8594; Succinyl-CoA &#8594; TCA
+&#9474;     &#8594; &#8594; Oxaloacetate
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Route 3: via Fumarate</span>
+&#9474;     Phe &#183; Tyr &#8594; Fumarate &#8594; TCA
+&#9474;     &#8594; Malate &#8594; Oxaloacetate
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Route 4: DIRECT to Oxaloacetate</span>
+&#9474;     Asp &#183; Asn &#8594; <span class="g">Oxaloacetate</span> (most efficient route)
+&#9474;
+&#9492;&#9472;&#9472; <span class="dim">All routes ultimately deliver carbon to OAA inside the mitochondria</span>
+<span class="dim">      OAA is then converted to PEP by PEPCK &#8594; exported to cytosol</span></div></div></div>
+  </div>
+
+  <div class="exam-flag">&#9888; EXAM TRAP</div>
+  <div class="warn">&#9762; <span><strong>Only Leucine and Lysine are PURELY KETOGENIC</strong> (cannot yield net glucose). All other amino acids are glucogenic (or glucogenic + ketogenic). This is a frequent exam discrimination. Pure ketogenic = Leu, Lys only.</span></div>
+
+  <div class="grid-2">
+    <div class="mini-card card-amb">
+      <h5>Glycerol (Cytosol Only)</h5>
+      <p>Enters as DHAP &#8212; no mitochondrial step<br>Source: lipolysis of adipose TAG<br>Key enzyme: glycerol kinase + GPDH<br>Entirely cytosolic gluconeogenesis</p>
+    </div>
+    <div class="mini-card card-cyan">
+      <h5>Pyruvate (Mixed Compartments)</h5>
+      <p>Step 1 in mitochondria (carboxylation to OAA)<br>Step 2 in mitochondria (OAA &#8594; PEP by PEPCK)<br>Then PEP exported to cytosol<br>Rest of pathway in cytosol</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Substrates</h3></div>
+  <div id="mcq-s2"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S3: THREE BYPASSES                                                -->
+<!-- ================================================================ -->
+<div class="section" id="s3">
+  <div class="section-head"><div class="sec-num">03</div><h2>The Three Irreversible Bypasses &#8212; Unique Gluconeogenic Enzymes</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc3a">
+    <div class="tree-card-head" onclick="toggleCard('tc3a')">
+      <div class="title">&#9881;&#65039; <span>Why Bypasses Are Needed &#8212; The Irreversible Steps of Glycolysis</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">GLYCOLYSIS vs GLUCONEOGENESIS &#8212; THE BYPASS LOGIC</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">THREE irreversible glycolytic steps require unique bypass enzymes:</span>
+&#9474;
+&#9474;     GLYCOLYSIS                     &#8596;    GLUCONEOGENESIS
+&#9474;     &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;
+&#9474;     Hexokinase                          Glucose-6-phosphatase
+&#9474;     (Glucose &#8594; G6P)               (G6P &#8594; Glucose + Pi)
+&#9474;
+&#9474;     Phosphofructokinase-1               Fructose-1,6-bisphosphatase
+&#9474;     (F6P &#8594; F1,6BP)               (F1,6BP &#8594; F6P + Pi)
+&#9474;
+&#9474;     Pyruvate kinase                     Pyruvate carboxylase
+&#9474;     (PEP &#8594; Pyruvate)              + PEPCK (two enzymes needed)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">7 shared steps:</span>
+&#9474;     Glycolysis steps 2&#8211;9 (REVERSIBLE) are used in BOTH directions
+&#9474;     Same enzymes, just run backwards for gluconeogenesis
+&#9474;
+&#9492;&#9472;&#9472; <span class="dim">Key insight: Gluconeogenesis is NOT simply reverse glycolysis</span>
+<span class="dim">      It uses distinct enzymes at 3 control points</span></div></div></div>
+  </div>
+
+  <div class="tree-card" id="tc3b">
+    <div class="tree-card-head" onclick="toggleCard('tc3b')">
+      <div class="title">1&#65039;&#8419; <span>Pyruvate &#8594; PEP: Two-Enzyme Detour (Mitochondria + Cytosol)</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">BYPASS 1: PYRUVATE &#8594; PEP (most complex bypass)</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Why two enzymes?</span>
+&#9474;     PEP cannot be made directly from pyruvate (too exergonic to reverse)
+&#9474;     Must go via oxaloacetate as an intermediate
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Step A &#8212; In MITOCHONDRIA:</span>
+&#9474;     Pyruvate + CO2 + ATP &#8594; <span class="g">Oxaloacetate</span> + ADP + Pi
+&#9474;     Enzyme: <span class="y">PYRUVATE CARBOXYLASE</span>
+&#9474;     Cofactor: Biotin &#183; activated ALLOSTERICALLY by <span class="o">Acetyl-CoA</span>
+&#9474;     (When acetyl-CoA accumulates from fatty acid oxidation,
+&#9474;      pyruvate carboxylase is activated &#8594; more OAA made &#8594; more glucose)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Step B &#8212; In MITOCHONDRIA (or cytosol depending on isoenzyme):</span>
+&#9474;     Oxaloacetate + GTP &#8594; <span class="g">PEP</span> + CO2 + GDP
+&#9474;     Enzyme: <span class="y">PEP CARBOXYKINASE (PEPCK)</span>
+&#9474;     Energy source: <span class="r">GTP</span> (not ATP!)
+&#9474;     &#8592; The liver/kidney GTP from succinyl-CoA synthetase is used HERE
+&#9474;
+&#9500;&#9472;&#9472; <span class="dim">OAA cannot cross the inner mitochondrial membrane directly</span>
+&#9474;<span class="dim">      &#8594; Converted to Malate (by malate DH) &#8594; exits via malate transporter</span>
+&#9474;<span class="dim">      &#8594; Re-oxidized to OAA in cytosol &#8594; PEPCK converts to PEP</span>
+&#9474;
+&#9492;&#9472;&#9472; <span class="r">NET cost of this bypass: 2 ATP equivalents per pyruvate converted to PEP</span>
+      (1 ATP for carboxylation + 1 GTP for decarboxylation-phosphorylation)</div></div></div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-item"><div class="step-num">A</div><div class="flow-box"><strong>Pyruvate</strong> + CO2 + ATP &#8594; <strong>Oxaloacetate</strong> &nbsp;[Pyruvate Carboxylase &#183; mitochondria &#183; biotin &#183; activated by acetyl-CoA]</div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box">OAA exits mitochondria as <strong>Malate</strong> (malate transporter) &#8594; re-oxidized to OAA in cytosol</div></div>
+    <div class="flow-item"><div class="step-num">B</div><div class="flow-box"><strong>Oxaloacetate</strong> + GTP &#8594; <strong>PEP</strong> + CO2 + GDP &nbsp;[PEPCK &#183; uses GTP not ATP]</div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box"><strong>PEP</strong> re-enters glycolysis in reverse &#8594; continues to fructose-1,6-bisphosphate</div></div>
+  </div>
+
+  <div class="tree-card" id="tc3c">
+    <div class="tree-card-head" onclick="toggleCard('tc3c')">
+      <div class="title">2&#65039;&#8419;&nbsp;3&#65039;&#8419; <span>Fructose-1,6-BPase &amp; Glucose-6-Phosphatase</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">BYPASS 2: FRUCTOSE-1,6-BISPHOSPHATASE (F-1,6-BPase)</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Reaction:</span>
+&#9474;     Fructose-1,6-bisphosphate + H2O &#8594; <span class="g">Fructose-6-phosphate</span> + Pi
+&#9474;     Bypasses: PFK-1 (the irreversible glycolytic step 3)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Regulation:</span>
+&#9474;     Inhibited by: <span class="r">AMP</span> (low energy signal) &#183; <span class="r">Fructose-2,6-bisphosphate</span>
+&#9474;     Activated by: <span class="g">Citrate</span> (signals TCA intermediates sufficient)
+&#9474;
+&#9492;&#9472;&#9472; <span class="w">BYPASS 3: GLUCOSE-6-PHOSPHATASE (G6Pase)</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Reaction:</span>
+&#9474;     Glucose-6-phosphate + H2O &#8594; <span class="g">Glucose</span> + Pi
+&#9474;     Bypasses: Hexokinase (step 1 of glycolysis)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Critical location:</span>
+&#9474;     Present ONLY in <span class="g">LIVER</span> and <span class="g">KIDNEY</span>
+&#9474;     <span class="r">ABSENT in MUSCLE</span> &#8594; muscle cannot release free glucose
+&#9474;
+&#9492;&#9472;&#9472; <span class="dim">This is why only liver and kidney can export glucose to the blood</span></div></div></div>
+  </div>
+
+  <table class="cls-table">
+    <thead><tr><th>Glycolytic Enzyme</th><th>Gluconeogenic Bypass</th><th>Location</th><th>Energy</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--red)">Pyruvate kinase</td><td style="color:var(--green)">Pyruvate carboxylase + PEPCK</td><td>Mitochondria + cytosol</td><td style="color:var(--ora)">Costs 2 ATP equivalents</td></tr>
+      <tr><td style="color:var(--red)">Phosphofructokinase-1</td><td style="color:var(--green)">Fructose-1,6-bisphosphatase</td><td>Cytosol</td><td style="color:var(--ora)">Hydrolyzes phosphate (releases Pi)</td></tr>
+      <tr><td style="color:var(--red)">Hexokinase</td><td style="color:var(--green)">Glucose-6-phosphatase</td><td>Cytosol (liver/kidney ER only)</td><td style="color:var(--ora)">Hydrolyzes phosphate (releases Pi)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cyan-box">&#9733; <span><strong>GTP Link to Gluconeogenesis (Exam Trap):</strong> The GTP used by PEPCK is specifically provided by the GDP-dependent succinyl-CoA synthetase isoenzyme found in liver and kidney. This is why that isoenzyme exists &#8212; it generates GTP to power gluconeogenesis. In other tissues, only ATP is generated, which is why they cannot perform gluconeogenesis.</span></div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Three Bypasses</h3></div>
+  <div id="mcq-s3"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S4: CORI & ALANINE CYCLES                                        -->
+<!-- ================================================================ -->
+<div class="section" id="s4">
+  <div class="section-head"><div class="sec-num">04</div><h2>The Cori Cycle &amp; Glucose-Alanine Cycle</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc4a">
+    <div class="tree-card-head" onclick="toggleCard('tc4a')">
+      <div class="title">&#128257; <span>Cori Cycle (Lactic Acid Cycle) &#8212; The Lactate Shuttle</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">CORI CYCLE &#8212; LACTATE RECYCLING</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">When does it operate?</span>
+&#9474;     During EXERCISE / heavy muscle contraction
+&#9474;     When muscle operates anaerobically
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">MUSCLE side:</span>
+&#9474;     Glucose &#8594; (anaerobic glycolysis) &#8594; Pyruvate
+&#9474;     Pyruvate + NADH &#8594; <span class="g">LACTATE</span> + NAD+ (by LDH)
+&#9474;     &#8592; needed to regenerate NAD+ for continued glycolysis
+&#9474;     Lactate causes muscle ACIDOSIS &#8594; inhibits enzymes &#8594; pain
+&#9474;     Lactate released to BLOOD
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">LIVER/KIDNEY side:</span>
+&#9474;     Lactate enters liver/kidney
+&#9474;     Lactate &#8594; Pyruvate (by LDH &#183; NAD+ required)
+&#9474;     Pyruvate &#8594; OAA &#8594; PEP &#8594; ... &#8594; <span class="g">GLUCOSE</span> (gluconeogenesis)
+&#9474;     Glucose released to blood &#8594; taken up by muscle again
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Energy accounting:</span>
+      Muscle gains 2 ATP from glycolysis
+      Liver SPENDS 6 ATP to re-synthesize glucose from lactate
+      <span class="r">Net: EXPENSIVE &#8212; liver subsidizes muscle with fat-derived ATP</span></div></div></div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-item"><div class="flow-box">&#128139; <strong>MUSCLE:</strong> Glucose &#8594; Pyruvate &#8594; <strong>Lactate</strong> (anaerobic) &#183; 2 ATP gained</div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box">Lactate enters blood &#8594; transported to <strong>LIVER</strong></div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box">&#127981; <strong>LIVER:</strong> Lactate &#8594; Pyruvate &#8594; OAA &#8594; PEP &#8594; ... &#8594; <strong>Glucose</strong> (6 ATP spent)</div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box">Glucose released to blood &#8594; taken up again by <strong>MUSCLE</strong></div></div>
+  </div>
+
+  <div class="tree-card" id="tc4b">
+    <div class="tree-card-head" onclick="toggleCard('tc4b')">
+      <div class="title">&#128257; <span>Glucose-Alanine Cycle &#8212; Nitrogen Transport &amp; Fasting Glucose</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">GLUCOSE-ALANINE CYCLE &#8212; FASTING STATE</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">When does it operate?</span>
+&#9474;     During FASTING (not exercise &#8212; key distinction!)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">MUSCLE side (fasting):</span>
+&#9474;     Muscle glycogen &#8594; glycolysis &#8594; Pyruvate
+&#9474;     Amino group from amino acid catabolism &#8594; transferred to pyruvate
+&#9474;     (by aminotransferase / transamination)
+&#9474;     Pyruvate + amino group &#8594; <span class="g">ALANINE</span>
+&#9474;     Alanine exported to blood &#8594; travels to liver
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">LIVER side:</span>
+&#9474;     Alanine enters liver
+&#9474;     Transamination: Alanine &#8594; Pyruvate + NH3
+&#9474;     NH3 &#8594; enters UREA CYCLE (nitrogen disposal)
+&#9474;     Pyruvate &#8594; gluconeogenesis &#8594; <span class="g">GLUCOSE</span>
+&#9474;     Glucose released &#8594; taken up by muscle to continue cycle
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Dual purpose of the glucose-alanine cycle:</span>
+      1. <span class="g">Maintains blood glucose</span> during fasting from muscle glycogen
+      2. <span class="g">Transfers nitrogen</span> safely from muscle to liver for urea synthesis
+      (Alanine is a non-toxic nitrogen carrier)</div></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="mini-card card-amb">
+      <h5>Cori Cycle &#8212; Lactate</h5>
+      <p><strong>Trigger:</strong> Exercise / anaerobic muscle<br><strong>Shuttle:</strong> Lactate (no nitrogen)<br><strong>Liver product:</strong> Glucose<br><strong>Liver cost:</strong> 6 ATP from fat oxidation</p>
+    </div>
+    <div class="mini-card card-cyan">
+      <h5>Alanine Cycle &#8212; Fasting</h5>
+      <p><strong>Trigger:</strong> Fasting / starvation<br><strong>Shuttle:</strong> Alanine (carries nitrogen)<br><strong>Liver product:</strong> Glucose + Urea<br><strong>Purpose:</strong> Glucose + nitrogen disposal</p>
+    </div>
+  </div>
+
+  <div class="warn">&#9888; <span><strong>Classic exam distinction:</strong> The Cori cycle operates during exercise (lactate is the carrier). The glucose-alanine cycle operates during fasting (alanine is the carrier and delivers nitrogen to the urea cycle). Do not confuse these two, as the doctor specifically stressed this distinction.</span></div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Cori &amp; Alanine Cycles</h3></div>
+  <div id="mcq-s4"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S5: HORMONAL CONTROL                                             -->
+<!-- ================================================================ -->
+<div class="section" id="s5">
+  <div class="section-head"><div class="sec-num">05</div><h2>Hormonal Control of Blood Glucose</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc5a">
+    <div class="tree-card-head" onclick="toggleCard('tc5a')">
+      <div class="title">&#9889; <span>Insulin &#8212; The Glucose-Lowering Hormone</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">INSULIN &#8212; MECHANISM &amp; ACTIONS</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Source:</span> B-cells of islets of Langerhans (pancreas)
+&#9500;&#9472;&#9472; <span class="a">Trigger:</span> Hyperglycemia (via glucokinase &#8594; ATP &#8594; K+ channel)
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Actions:</span>
+&#9474;     1. Enhances glucose uptake into <span class="g">adipose + muscle</span>
+&#9474;        via GLUT-4 recruitment from intracellular stores
+&#9474;     2. DOES NOT directly affect liver glucose uptake
+&#9474;        (liver has GLUT-2 which is always open)
+&#9474;     3. Enhances glycogen synthesis + fatty acid synthesis in liver
+&#9474;     4. Inhibits gluconeogenesis and glycogenolysis
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Other insulin releasers (besides glucose):</span>
+&#9474;     Amino acids &#183; NEFAs &#183; Ketone bodies &#183; Glucagon &#183; Secretin
+&#9474;     Sulfonylurea drugs (tolbutamide, glyburide)
+&#9474;     &#8592; used to stimulate insulin in Type 2 DM via ATP-K+ channels
+&#9474;
+&#9492;&#9472;&#9472; <span class="r">Blocked by: Epinephrine &amp; norepinephrine</span></div></div></div>
+  </div>
+
+  <div class="tree-card" id="tc5b">
+    <div class="tree-card-head" onclick="toggleCard('tc5b')">
+      <div class="title">&#9889; <span>Glucagon, Epinephrine, Cortisol &amp; Growth Hormone</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">COUNTER-REGULATORY HORMONES &#8212; RAISE BLOOD GLUCOSE</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">GLUCAGON</span>
+&#9474;     Source: &#945;-cells of islets of Langerhans
+&#9474;     Trigger: Hypoglycemia
+&#9474;     Actions (via cAMP):
+&#9474;     &#9500;&#9472;&#9472; Stimulates hepatic <span class="g">glycogenolysis</span> (activates glycogen phosphorylase)
+&#9474;     &#9500;&#9472;&#9472; Stimulates <span class="g">gluconeogenesis</span> from amino acids + lactate
+&#9474;     &#9492;&#9472;&#9472; <span class="r">Does NOT affect muscle phosphorylase</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">EPINEPHRINE (adrenaline)</span>
+&#9474;     Source: adrenal MEDULLA (stress: fear, hemorrhage, hypoxia)
+&#9474;     Actions (via cAMP):
+&#9474;     &#9500;&#9472;&#9472; Stimulates glycogenolysis in <span class="g">liver AND muscle</span>
+&#9474;     &#9492;&#9472;&#9472; Blocks insulin release
+&#9474;     In muscle: glycogenolysis &#8594; <span class="b">increased glycolysis</span>
+&#9474;     In liver: glycogenolysis &#8594; <span class="b">glucose released to blood</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">CORTISOL (glucocorticoids)</span>
+&#9474;     Source: <span class="r">ADRENAL CORTEX</span> (NOT medulla &#8212; exam trap!)
+&#9474;     Actions:
+&#9474;     &#9500;&#9472;&#9472; Increases gluconeogenesis (via aminotransferase induction)
+&#9474;     &#9492;&#9472;&#9472; Inhibits glucose utilization in extrahepatic tissues
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">GROWTH HORMONE</span>
+      Source: anterior pituitary
+      Trigger: hypoglycemia
+      Actions: decreases glucose uptake in muscle &#183; mobilizes NEFAs</div></div></div>
+  </div>
+
+  <table class="cls-table">
+    <thead><tr><th>Hormone</th><th>Source</th><th>Effect on Glucose</th><th>Mechanism</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--green)">Insulin</td><td>Pancreatic B-cells</td><td style="color:var(--green)">&#8595; (lowers glucose)</td><td>GLUT-4 recruitment; &#8595; gluconeogenesis</td></tr>
+      <tr><td style="color:var(--red)">Glucagon</td><td>Pancreatic &#945;-cells</td><td style="color:var(--red)">&#8593; (raises glucose)</td><td>cAMP &#8594; glycogenolysis + gluconeogenesis (liver only)</td></tr>
+      <tr><td style="color:var(--red)">Epinephrine</td><td>Adrenal medulla</td><td style="color:var(--red)">&#8593; (raises glucose)</td><td>cAMP &#8594; glycogenolysis in liver AND muscle</td></tr>
+      <tr><td style="color:var(--red)">Cortisol</td><td>Adrenal cortex</td><td style="color:var(--red)">&#8593; (raises glucose)</td><td>&#8593; gluconeogenesis; &#8595; glucose utilization</td></tr>
+      <tr><td style="color:var(--red)">Growth hormone</td><td>Anterior pituitary</td><td style="color:var(--red)">&#8593; (raises glucose)</td><td>&#8595; muscle glucose uptake; &#8593; NEFA mobilization</td></tr>
+    </tbody>
+  </table>
+
+  <div class="exam-flag">&#9888; EXAM TRAP</div>
+  <div class="warn">&#9762; <span><strong>Cortisol comes from the adrenal CORTEX, not the medulla.</strong> Epinephrine comes from the adrenal MEDULLA. Glucagon does NOT affect muscle phosphorylase (only liver). These are three classic exam discriminations the doctor explicitly tested in class.</span></div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Hormonal Control</h3></div>
+  <div id="mcq-s5"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S6: GLUCOKINASE & INSULIN                                        -->
+<!-- ================================================================ -->
+<div class="section" id="s6">
+  <div class="section-head"><div class="sec-num">06</div><h2>Glucokinase vs Hexokinase &amp; Insulin Secretion Mechanism</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc6a">
+    <div class="tree-card-head" onclick="toggleCard('tc6a')">
+      <div class="title">&#9879;&#65039; <span>Glucokinase vs Hexokinase &#8212; Complete Comparison</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">HEXOKINASE vs GLUCOKINASE (HEXOKINASE IV)</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="dim">Feature          HEXOKINASE              GLUCOKINASE</span>
+&#9474;  Km for glucose  <span class="g">LOW</span> (high affinity)     <span class="r">HIGH</span> (low affinity)
+&#9474;  Tissue          Most tissues            Liver + B-islet cells
+&#9474;  Product inhibit <span class="r">YES (by G6P)</span>           <span class="g">NO (not inhibited by G6P)</span>
+&#9474;  Expression      Constitutive            Induced by INSULIN
+&#9474;  Saturation      Saturated at low glucose Active only at HIGH glucose
+&#9474;  Function        Basal glucose capture   Post-meal glucose clearance
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">HEXOKINASE role in liver:</span>
+&#9474;     Ensures a CONSTANT rate of G6P production
+&#9474;     Works even at low/normal glucose concentrations
+&#9474;     Guarantees basal hepatic glycolysis
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">GLUCOKINASE role in liver:</span>
+&#9474;     Active only when portal vein glucose is HIGH (after a meal)
+&#9474;     Permits uptake of LARGE amounts of glucose post-meal
+&#9474;     Portal glucose may reach 20 mmol/L after eating
+&#9474;     Peripheral circulation glucose stays &#8804; 8&#8211;9 mmol/L
+&#9474;     G6P excess &#8594; glycogen synthesis + fatty acid synthesis
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">GLUCOKINASE role in B-islet cells:</span>
+      Acts as a GLUCOSE SENSOR (see next card)</div></div></div>
+  </div>
+
+  <div class="tree-card" id="tc6b">
+    <div class="tree-card-head" onclick="toggleCard('tc6b')">
+      <div class="title">&#9889; <span>Insulin Secretion Mechanism &#8212; ATP-K+ Channel Cascade</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">B-ISLET CELL INSULIN SECRETION SEQUENCE</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Step 1:</span> High blood glucose &#8594; enters B-islet cell via <span class="y">GLUT-2</span> (always open)
+&#9500;&#9472;&#9472; <span class="a">Step 2:</span> Phosphorylated by <span class="y">GLUCOKINASE</span> &#8594; G6P &#8594; glycolysis &#8594; TCA &#8594; &#8593;ATP
+&#9500;&#9472;&#9472; <span class="a">Step 3:</span> &#8593;ATP &#8594; CLOSES <span class="r">ATP-sensitive K+ channels</span>
+&#9500;&#9472;&#9472; <span class="a">Step 4:</span> K+ cannot leave &#8594; cell membrane DEPOLARIZES
+&#9500;&#9472;&#9472; <span class="a">Step 5:</span> Depolarization &#8594; OPENS <span class="g">voltage-gated Ca2+ channels</span>
+&#9500;&#9472;&#9472; <span class="a">Step 6:</span> Ca2+ influx &#8594; triggers EXOCYTOSIS of insulin secretory granules
+&#9500;&#9472;&#9472; <span class="a">Step 7:</span> <span class="g">INSULIN released</span> &#8594; blood insulin parallels blood glucose
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Sulfonylurea drugs (tolbutamide, glyburide) mechanism:</span>
+      CLOSE ATP-K+ channels directly (without needing glucose/ATP)
+      &#8594; Trigger depolarization &#8594; Ca2+ influx &#8594; insulin release
+      &#8594; Used in Type 2 DM to stimulate insulin secretion</div></div></div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-item"><div class="flow-box">High blood glucose &#8594; enters B-islet via <strong>GLUT-2</strong></div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box"><strong>Glucokinase</strong> phosphorylates &#8594; glycolysis + TCA &#8594; <strong>&#8593;[ATP]</strong></div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box"><strong>ATP-K+ channels close</strong> &#8594; K+ trapped inside &#8594; membrane depolarizes</div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box">Depolarization &#8594; <strong>voltage-gated Ca2+ channels open</strong> &#8594; Ca2+ influx</div></div>
+    <div class="flow-item"><div class="flow-arrow">&#8595;</div><div class="flow-box">Ca2+ &#8594; exocytosis &#8594; <strong>Insulin secreted into blood</strong></div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Glucokinase &amp; Insulin</h3></div>
+  <div id="mcq-s6"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S7: CLINICAL ASPECTS                                             -->
+<!-- ================================================================ -->
+<div class="section" id="s7">
+  <div class="section-head"><div class="sec-num">07</div><h2>Clinical Aspects &#8212; Glucosuria, Diabetes &amp; Special Populations</h2><div class="bar"></div></div>
+
+  <div class="tree-card" id="tc7a">
+    <div class="tree-card-head" onclick="toggleCard('tc7a')">
+      <div class="title">&#129656; <span>Glucosuria &#8212; Renal Threshold for Glucose</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">GLUCOSURIA &#8212; WHEN GLUCOSE SPILLS INTO URINE</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Normal physiology:</span>
+&#9474;     Kidney glomeruli continuously filter glucose from blood
+&#9474;     Renal tubules completely reabsorb glucose by ACTIVE TRANSPORT
+&#9474;     Normal: ZERO glucose in urine
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Renal threshold:</span>
+&#9474;     Maximum reabsorption capacity = ~2 mmol/min
+&#9474;     When blood glucose exceeds <span class="r">~10 mmol/L</span>:
+&#9474;     &#8594; Glomerular load EXCEEDS tubular reabsorption capacity
+&#9474;     &#8594; GLUCOSE APPEARS IN URINE = <span class="r">Glucosuria</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Clinical implication:</span>
+&#9474;     Glucosuria is a SIGN of poorly controlled diabetes mellitus
+&#9474;     Urine smells/tastes sweet (historical diagnosis method)
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Normal blood glucose range:</span>
+      Fasting: 4.5&#8211;5.5 mmol/L
+      Post-meal peak: up to 8&#8211;9 mmol/L (in controlled individuals)
+      Renal threshold: ~10 mmol/L &#8594; above this = glucosuria</div></div></div>
+  </div>
+
+  <div class="tree-card" id="tc7b">
+    <div class="tree-card-head" onclick="toggleCard('tc7b')">
+      <div class="title">&#129656; <span>Diabetes Mellitus &#8212; Types 1 &amp; 2, and Metabolic Syndrome</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">DIABETES MELLITUS &#8212; CLASSIFICATION</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Type 1 DM (IDDM &#8212; Insulin-Dependent):</span>
+&#9474;     Cause: Progressive destruction of B-islet cells (autoimmune)
+&#9474;     &#8594; &#8595; Insulin secretion &#8594; decreased glucose tolerance
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Type 2 DM (NIDDM &#8212; Non-Insulin-Dependent):</span>
+&#9474;     Cause: Impaired SENSITIVITY of tissues to insulin action
+&#9474;     = Insulin RESISTANCE (receptors do not respond)
+&#9474;     B-cells may secrete MORE insulin but tissues ignore it
+&#9474;     Contributory factor: <span class="r">excessive gluconeogenesis</span> due to
+&#9474;     impaired downregulation in response to insulin
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">METABOLIC SYNDROME:</span>
+&#9474;     Insulin resistance associated with OBESITY (esp. abdominal)
+&#9474;     Leads to: Hyperlipidemia &#8594; Atherosclerosis &#8594; Coronary heart disease
+&#9474;     + Overt diabetes
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Glucose Tolerance Test (GTT):</span>
+      Dose: 1 g glucose/kg body weight (oral)
+      NORMAL: blood glucose returns to baseline WITHIN 2 HOURS
+      DIABETIC: glucose remains elevated beyond 2 hours
+      ALSO impaired in: liver damage &#183; pituitary hyperactivity &#183; some drugs</div></div></div>
+  </div>
+
+  <div class="tree-card" id="tc7c">
+    <div class="tree-card-head" onclick="toggleCard('tc7c')">
+      <div class="title">&#129656; <span>Premature Babies, Pregnancy &amp; Low-Carb Diets</span></div>
+      <span class="collapse-icon">&#9660;</span>
+    </div>
+    <div class="tree-body"><div class="tree-wrap"><div class="tree"><span class="w">SPECIAL CLINICAL SITUATIONS</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Premature / Low-birth-weight babies &#8212; Hypoglycemia risk:</span>
+&#9474;     TWO reasons for vulnerability:
+&#9474;     1. Gluconeogenic enzymes not yet FULLY DEVELOPED
+&#9474;     2. Little adipose tissue &#8594; insufficient NEFAs for energy
+&#9474;        (NEFAs are needed to provide ATP that POWERS gluconeogenesis)
+&#9474;        Little GLYCEROL available as gluconeogenic substrate
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Pregnancy &#8212; Maternal hypoglycemia risk:</span>
+&#9474;     Fetal glucose consumption increases continuously
+&#9474;     Risk especially during long fasting intervals (overnight)
+&#9474;     Premature infants most susceptible
+&#9474;
+&#9500;&#9472;&#9472; <span class="a">Very low-carbohydrate diets (&lt;20g/day):</span>
+&#9474;     Normal desirable intake: 100&#8211;120 g/day
+&#9474;     With &lt;20g/day: continual demand for glucose
+&#9474;     &#8594; High rate of gluconeogenesis from AMINO ACIDS
+&#9474;     &#8594; ATP needed &#8594; supplied by FATTY ACID OXIDATION
+&#9474;     &#8594; Fat stores mobilized &#8594; WEIGHT LOSS
+&#9474;
+&#9492;&#9472;&#9472; <span class="a">Excessive gluconeogenesis (critically ill patients):</span>
+      Injury/infection &#8594; stress hormones &#8594; &#8593; gluconeogenesis
+      &#8594; Hyperglycemia &#8594; osmolality changes &#183; impaired immunity
+      &#8594; intracellular acidosis &#183; superoxide production &#8594; poor outcome</div></div></div>
+  </div>
+
+  <div class="green-box">&#9432; <span><strong>Why low-carb diets cause weight loss:</strong> The metabolic logic is elegant. Less dietary carbohydrate means the brain still demands glucose, forcing the liver to run gluconeogenesis from amino acids. This process is energetically expensive (~6 ATP per glucose), and that energy must come from fatty acid oxidation. The net result is accelerated fat burning to pay the ATP cost of glucose synthesis.</span></div>
+
+  <div class="divider"></div>
+  <div class="quiz-section-head"><span>MCQ</span><h3>Questions &#8212; Clinical Aspects</h3></div>
+  <div id="mcq-s7"></div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- S8: FULL QUIZ                                                    -->
+<!-- ================================================================ -->
+<div class="section" id="s8">
+  <div class="section-head"><div class="sec-num">&#129504;</div><h2 style="color:var(--cyan)">Full Quiz &#8212; All Questions (32 MCQs)</h2><div class="bar"></div></div>
+  <div class="score-box">
+    <div>
+      <div class="score-num" id="full-score">0 / 32</div>
+      <div class="score-label">Your correct answers out of total questions</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">&#8634; Reset All</button>
+  </div>
+  <div id="mcq-full"></div>
+</div>
+
+</div>
+
+<div class="tg-bar">
+  <a href="https://t.me/sj6js" target="_blank" class="tg-btn">&#9992;&#65039; Pharmacist Quiz</a>
+</div>
+
+<script>
+const ALL = [
+
+// --- S1: OVERVIEW (4 Qs) ---
+{sec:"s1", q:"After an overnight fast, blood glucose is maintained by two approximately equal processes. As fasting extends beyond 24 hours and glycogen reserves are depleted, the exclusive mechanism maintaining blood glucose becomes:",
+ opts:["Intestinal glucose absorption from residual dietary carbohydrates","Gluconeogenesis from non-carbohydrate precursors","Renal tubular reabsorption of filtered glucose back into blood","Hepatic glycolysis running in reverse to regenerate free glucose"],
+ ans:1, exp:"Initially, both glycogenolysis (~50%) and gluconeogenesis (~50%) maintain blood glucose after an overnight fast. As glycogen reserves deplete during prolonged fasting, gluconeogenesis progressively becomes the sole source, eventually providing 100% of blood glucose. This is why failure of gluconeogenesis is fatal."},
+
+{sec:"s1", q:"The nervous system and erythrocytes have an absolute requirement for glucose that makes gluconeogenesis essential. The specific reason erythrocytes cannot use alternative fuels is:",
+ opts:["Erythrocytes lack the membrane transporters required for fatty acid uptake","Erythrocytes have no mitochondria and depend entirely on anaerobic glycolysis for ATP","Erythrocytes express only the GLUT-4 transporter, which requires insulin for activation","Erythrocytes catabolize hemoglobin rather than exogenous fuels, making them glucose-independent"],
+ ans:1, exp:"Erythrocytes (red blood cells) have NO mitochondria. They therefore cannot perform the TCA cycle or oxidative phosphorylation, and cannot oxidize fatty acids, ketone bodies, or amino acids for energy. They are entirely dependent on anaerobic glycolysis, which requires glucose as its substrate."},
+
+{sec:"s1", q:"The liver and kidney are the main gluconeogenic organs. A critical enzymatic reason that explains why skeletal muscle cannot perform net glucose synthesis and release it to the bloodstream is:",
+ opts:["Muscle lacks pyruvate carboxylase, preventing oxaloacetate formation from pyruvate","Muscle mitochondria are incapable of transporting malate across the inner membrane","Muscle lacks glucose-6-phosphatase and therefore cannot hydrolyze G6P to free glucose","Muscle lacks fructose-1,6-bisphosphatase, blocking the first bypass step of gluconeogenesis"],
+ ans:2, exp:"Glucose-6-phosphatase is the enzyme that converts glucose-6-phosphate to free glucose, which can then exit the cell. This enzyme is present ONLY in liver and kidney. Muscle lacks G6Pase, so any glucose-6-phosphate generated remains trapped in the muscle cell and cannot be exported as free glucose. This is why muscle cannot contribute to blood glucose maintenance."},
+
+{sec:"s1", q:"Gluconeogenesis serves multiple physiological functions beyond simply maintaining blood glucose. One such function is the clearance of metabolic waste products from peripheral tissues. The three waste products cleared by gluconeogenesis are:",
+ opts:["Ketone bodies, urea, and bilirubin, which are toxic at high concentrations","Lactate (from muscle and RBC), glycerol (from adipose), and propionate (from rumen)","Ammonia, CO2, and hydrogen ions, which accumulate during anaerobic metabolism","Acetyl-CoA, NADH, and ATP, which signal substrate excess and must be metabolized"],
+ ans:1, exp:"Gluconeogenesis specifically clears three metabolic byproducts: LACTATE (produced by anaerobic glycolysis in muscle and erythrocytes), GLYCEROL (released by lipolysis from adipose tissue), and PROPIONATE (a product of rumen carbohydrate metabolism in ruminants, and of odd-chain fatty acid oxidation in humans). All three are recycled into glucose by the liver and kidney."},
+
+// --- S2: SUBSTRATES (5 Qs) ---
+{sec:"s2", q:"Among the 20 standard amino acids, only two are classified as purely ketogenic and cannot contribute net carbon to glucose synthesis. These are:",
+ opts:["Leucine and Isoleucine, because both yield only acetyl-CoA on catabolism","Leucine and Lysine, because they yield only acetoacetate and acetyl-CoA","Phenylalanine and Tyrosine, because their products are excreted as fumarate","Valine and Methionine, because their succinyl-CoA product inhibits gluconeogenesis"],
+ ans:1, exp:"Leucine and Lysine are the ONLY two purely ketogenic amino acids. All other amino acids are either glucogenic or glucogenic-and-ketogenic. Leucine and Lysine yield only acetoacetate and/or acetyl-CoA on catabolism &#8212; neither of these can yield net glucose. Isoleucine is glucogenic AND ketogenic (it yields both succinyl-CoA and acetyl-CoA)."},
+
+{sec:"s2", q:"Glycerol released by adipose tissue lipolysis enters gluconeogenesis at a distinct entry point from pyruvate-derived substrates. The specific intermediate at which glycerol joins the pathway, and the compartment where this occurs, is:",
+ opts:["Glycerol enters as PEP in the mitochondria after phosphorylation by glycerol kinase","Glycerol enters as DHAP in the cytosol, and the entire glycerol gluconeogenesis pathway is cytosolic","Glycerol is first converted to pyruvate in the cytosol, then follows the pyruvate route into mitochondria","Glycerol enters as glycerol-3-phosphate directly into the TCA cycle at the level of malate"],
+ ans:1, exp:"Glycerol is phosphorylated by glycerol kinase to glycerol-3-phosphate, then oxidized to DHAP (dihydroxyacetone phosphate) by glycerol-3-phosphate dehydrogenase. DHAP is a triose phosphate that enters the gluconeogenic pathway directly in the CYTOSOL. Importantly, glycerol gluconeogenesis requires NO mitochondrial steps &#8212; it is entirely cytosolic, which distinguishes it from pyruvate-based gluconeogenesis."},
+
+{sec:"s2", q:"Aspartate and asparagine are the most efficient gluconeogenic amino acids in terms of the pathway steps required. The reason for this efficiency is:",
+ opts:["They are directly transaminated to pyruvate, entering the pathway at the first committed step","They yield oxaloacetate directly, entering gluconeogenesis at the point just before PEPCK without needing TCA cycle traversal","They are converted to malate, which then exits the mitochondria most efficiently via the malate transporter","They bypass the pyruvate carboxylase step entirely by providing the acetyl-CoA needed to activate it"],
+ ans:1, exp:"Aspartate and asparagine are transaminated directly to oxaloacetate (OAA). Since OAA is the immediate substrate for PEPCK (the enzyme that converts it to PEP for gluconeogenesis), these amino acids enter the pathway at the most downstream point possible. They do not need to traverse the TCA cycle as other amino acids do (which enter at alpha-KG or succinyl-CoA and must proceed around the cycle to reach OAA)."},
+
+{sec:"s2", q:"Glutamate and glutamine enter gluconeogenesis via alpha-ketoglutarate. From this entry point, the carbon skeleton must traverse several TCA reactions before reaching oxaloacetate. The correct sequence of TCA intermediates from alpha-ketoglutarate to oxaloacetate is:",
+ opts:["Alpha-KG &#8594; Succinate &#8594; Fumarate &#8594; Malate &#8594; Oxaloacetate","Alpha-KG &#8594; Citrate &#8594; Isocitrate &#8594; Oxaloacetate","Alpha-KG &#8594; Succinyl-CoA &#8594; Succinate &#8594; Fumarate &#8594; Malate &#8594; Oxaloacetate","Alpha-KG &#8594; Isocitrate &#8594; Citrate &#8594; Oxaloacetate"],
+ ans:2, exp:"From alpha-ketoglutarate, the TCA sequence is: alpha-KG &#8594; Succinyl-CoA (by alpha-KG dehydrogenase) &#8594; Succinate (by succinate thiokinase) &#8594; Fumarate (by succinate dehydrogenase) &#8594; Malate (by fumarase) &#8594; Oxaloacetate (by malate dehydrogenase). This OAA then serves as the PEPCK substrate for gluconeogenesis."},
+
+{sec:"s2", q:"Propionate is a minor gluconeogenic substrate in humans but a major one in ruminants. It enters gluconeogenesis at succinyl-CoA after carboxylation. The specific TCA-level entry point of propionate compared to valine and methionine is:",
+ opts:["Propionate enters at alpha-ketoglutarate, in common with valine and methionine","All three enter at succinyl-CoA via the propionyl-CoA/methylmalonyl-CoA pathway","Propionate enters at fumarate, while valine and methionine enter at succinyl-CoA","Propionate enters at oxaloacetate directly, while valine and methionine must traverse more TCA steps"],
+ ans:1, exp:"Propionate, valine, methionine, and isoleucine all enter gluconeogenesis at SUCCINYL-CoA via the same propionyl-CoA carboxylation and methylmalonyl-CoA isomerization pathway. Propionyl-CoA &#8594; methylmalonyl-CoA &#8594; succinyl-CoA. From succinyl-CoA, the TCA cycle carries them to oxaloacetate for conversion to PEP by PEPCK."},
+
+// --- S3: THREE BYPASSES (6 Qs) ---
+{sec:"s3", q:"Gluconeogenesis cannot simply reverse glycolysis at three points. The enzyme that bypasses the pyruvate kinase step requires two sequential reactions rather than one, which makes it the most energetically expensive bypass. The two enzymes involved and their respective locations are:",
+ opts:["Pyruvate dehydrogenase (cytosol) + PEPCK (mitochondria); converts pyruvate to acetyl-CoA then to PEP","Pyruvate carboxylase (mitochondria) + PEPCK (mitochondria/cytosol); converts pyruvate to OAA then to PEP","Malic enzyme (cytosol) + pyruvate carboxylase (cytosol); converts malate to pyruvate then to PEP","Pyruvate kinase (mitochondria) + PEPCK (cytosol); runs pyruvate kinase in reverse with GTP input"],
+ ans:1, exp:"The pyruvate kinase bypass requires TWO enzymes: (1) PYRUVATE CARBOXYLASE in the mitochondria converts pyruvate + CO2 + ATP &#8594; oxaloacetate; then (2) PEPCK converts OAA + GTP &#8594; PEP + CO2 + GDP. OAA cannot cross the inner mitochondrial membrane directly, so it must be converted to malate (which can cross), then re-oxidized to OAA in the cytosol for PEPCK action."},
+
+{sec:"s3", q:"Pyruvate carboxylase requires biotin as a cofactor and is allosterically activated by a specific metabolite. This activation creates a regulatory link between fatty acid oxidation and gluconeogenesis. The activator and the metabolic logic are:",
+ opts:["Oxaloacetate activates pyruvate carboxylase, ensuring product inhibition keeps the reaction balanced","Acetyl-CoA activates pyruvate carboxylase, because high acetyl-CoA signals abundant fat oxidation which generates ATP to power gluconeogenesis and also indicates need for more OAA","AMP activates pyruvate carboxylase, because low energy status is the only physiological trigger for gluconeogenesis","NADH activates pyruvate carboxylase, coordinating it with the high NADH state produced during fasting"],
+ ans:1, exp:"ACETYL-COA allosterically activates pyruvate carboxylase. The metabolic logic: when fatty acid beta-oxidation is high (fasting, starvation), acetyl-CoA accumulates. This simultaneously: (1) inhibits pyruvate dehydrogenase (less pyruvate oxidized), (2) activates pyruvate carboxylase (more pyruvate carboxylated to OAA for gluconeogenesis), and (3) provides ATP and NADH to power gluconeogenesis. It is a self-contained regulatory circuit linking fat oxidation to glucose synthesis."},
+
+{sec:"s3", q:"PEPCK uses GTP as the phosphoryl donor to convert oxaloacetate to PEP. The specific reason the liver and kidney possess a dedicated GTP supply for this purpose, while other tissues do not, connects to a TCA cycle distinction discussed in the previous lecture:",
+ opts:["Liver and kidney have a unique glutamate dehydrogenase isoenzyme that generates GTP instead of NADH","Liver and kidney contain the GDP-specific isoenzyme of succinyl-CoA synthetase in the TCA cycle, producing GTP rather than ATP","Liver and kidney can convert ATP to GTP using a specific adenylate kinase that is absent in other tissues","Liver and kidney import GTP from erythrocytes, which produce it in excess during aerobic glycolysis"],
+ ans:1, exp:"Liver and kidney contain the GDP-SPECIFIC ISOENZYME of succinyl-CoA synthetase (succinate thiokinase). This isoenzyme converts succinyl-CoA + GDP + Pi &#8594; succinate + GTP. This GTP is specifically used by PEPCK for gluconeogenesis. Other tissues contain only the ADP-specific isoenzyme and produce ATP, which is why they cannot perform gluconeogenesis from pyruvate (even if they had the other enzymes)."},
+
+{sec:"s3", q:"Fructose-1,6-bisphosphatase (F-1,6-BPase) is inhibited by two allosteric regulators that signal either low energy or high glycolytic flux. These two inhibitors are:",
+ opts:["ATP and citrate, which signal high energy and TCA saturation respectively","AMP and fructose-2,6-bisphosphate, which signal low energy and high glycolytic activity respectively","NADH and acetyl-CoA, signaling high reducing power and substrate abundance respectively","Glucose-6-phosphate and ADP, which accumulate when glycolysis is proceeding normally"],
+ ans:1, exp:"F-1,6-BPase is inhibited by AMP (signals low energy &#8212; when ATP is being consumed, AMP rises, telling the cell to favor glycolysis over gluconeogenesis) and by FRUCTOSE-2,6-BISPHOSPHATE (F-2,6-BP, a potent signal of glycolytic activity, produced by PFK-2 in response to insulin). Both inhibitors favor glycolysis. F-1,6-BPase is activated by citrate (signals adequate TCA cycle intermediates)."},
+
+{sec:"s3", q:"Glucose-6-phosphatase is the final enzyme of hepatic gluconeogenesis. The specific tissue distribution of this enzyme has an important physiological consequence for whole-body glucose homeostasis:",
+ opts:["G6Pase is found in all tissues including muscle, allowing each cell to independently regulate glucose export","G6Pase is present only in liver and kidney, which is why only these organs can export free glucose to maintain blood glucose","G6Pase is absent from the liver but present in muscle, explaining why muscle contributes more glucose to the blood during exercise","G6Pase is present only in the liver but not in kidney, explaining the liver's dominant role in gluconeogenesis"],
+ ans:1, exp:"Glucose-6-phosphatase is present ONLY in liver and kidney (embedded in the endoplasmic reticulum). Its absence in muscle means that muscle cannot convert G6P to free glucose for export, even though muscle has other gluconeogenic enzymes. Muscle glycogen can only be used locally. This is why glucose homeostasis depends entirely on liver and kidney as the glucose-exporting organs."},
+
+{sec:"s3", q:"During gluconeogenesis from pyruvate, oxaloacetate (OAA) must exit the mitochondrial matrix to reach PEPCK in the cytosol, but OAA cannot directly cross the inner mitochondrial membrane. The workaround mechanism is:",
+ opts:["OAA is converted to aspartate by transamination and crosses via the aspartate transporter, then reconverted in the cytosol","OAA is reduced to malate by mitochondrial malate dehydrogenase, exits via the malate transporter, then re-oxidized to OAA in the cytosol","OAA is phosphorylated to OAA-phosphate by a specific kinase, exits via a phosphate transporter, then dephosphorylated in the cytosol","OAA is first decarboxylated to pyruvate, re-crosses the membrane, and is carboxylated again by cytosolic pyruvate carboxylase"],
+ ans:1, exp:"OAA is reduced to MALATE by mitochondrial malate dehydrogenase (using NADH). Malate can cross the inner mitochondrial membrane via the malate-alpha-ketoglutarate transporter. In the cytosol, malate is re-oxidized back to OAA by cytosolic malate dehydrogenase (generating NADH for use in other gluconeogenic steps). PEPCK then converts this cytosolic OAA to PEP."},
+
+// --- S4: CORI & ALANINE CYCLES (5 Qs) ---
+{sec:"s4", q:"The Cori cycle and the glucose-alanine cycle both shuttle substrates from muscle to liver for gluconeogenesis, but they differ in their triggers and the molecule transported. The critical distinction is:",
+ opts:["The Cori cycle operates during fasting with lactate as carrier; the alanine cycle operates during exercise with alanine as carrier","The Cori cycle operates during exercise with lactate; the alanine cycle operates during fasting with alanine as the nitrogen-carrying shuttle","Both cycles operate simultaneously under all conditions; their relative contribution depends only on muscle glycogen content","The Cori cycle uses erythrocyte-derived lactate exclusively; the alanine cycle uses only hepatic amino acids recycled to muscle"],
+ ans:1, exp:"The CORI CYCLE operates during EXERCISE: anaerobic muscle glycolysis produces lactate, which is transported to the liver for gluconeogenesis. The GLUCOSE-ALANINE CYCLE operates during FASTING: muscle protein catabolism generates amino groups that are transferred to pyruvate (from muscle glycogen glycolysis) to form alanine, which travels to the liver for gluconeogenesis + urea synthesis. The trigger and transported molecule differ completely."},
+
+{sec:"s4", q:"In the Cori cycle, muscle gains a net of 2 ATP from glycolysis while the liver must spend significantly more ATP to resynthesize glucose from the lactate received. The energy source for the liver's ATP expenditure in this context is:",
+ opts:["ATP imported from muscle via the circulation to subsidize hepatic gluconeogenesis","Fatty acid beta-oxidation in the liver, which provides the ATP required for gluconeogenesis","Glucose from the portal blood immediately recycled to provide energy for gluconeogenesis","The GTP produced by the GDP-dependent succinyl-CoA synthetase is exclusively used to cover the energy cost"],
+ ans:1, exp:"Resynthesizing glucose from lactate requires ~6 ATP equivalents in the liver (for pyruvate carboxylase, PEPCK, and phosphoglycerate kinase running in reverse). This energy is provided by FATTY ACID BETA-OXIDATION in the liver. During exercise and fasting, the liver oxidizes fatty acids to generate the ATP needed to run gluconeogenesis. This is why gluconeogenesis is coupled to fat mobilization."},
+
+{sec:"s4", q:"In the glucose-alanine cycle, alanine is specifically chosen as the nitrogen carrier from muscle to liver rather than glutamate or other amino acids. The enzymatic reason alanine is produced so readily in muscle from pyruvate is:",
+ opts:["Alanine aminotransferase (ALT) is expressed only in muscle and uniquely catalyzes the reaction between pyruvate and glutamate to form alanine and alpha-ketoglutarate","Pyruvate is the direct carbon skeleton for alanine via transamination, making alanine synthesis spontaneous whenever pyruvate accumulates and amino groups are available","Alanine is synthesized from glucose via a specific muscle-only pathway that bypasses the normal transamination mechanism","Pyruvate carboxylase in muscle specifically channels OAA carbon into alanine rather than gluconeogenesis"],
+ ans:1, exp:"Alanine aminotransferase (ALT) catalyzes: Pyruvate + glutamate &#8596; Alanine + alpha-ketoglutarate. Since pyruvate is continuously produced by glycolysis in muscle, and amino groups from muscle protein catabolism are transferred to glutamate, alanine is produced whenever these two are present. Pyruvate is the direct carbon skeleton, making the reaction straightforward. ALT is expressed in both muscle and liver (and is a clinical liver function marker)."},
+
+{sec:"s4", q:"The glucose-alanine cycle serves a dual purpose that explains why it is particularly important during prolonged fasting rather than just being a redundant alternative to the Cori cycle. Its second function beyond glucose production is:",
+ opts:["Providing NADH to the liver for driving gluconeogenesis more efficiently than lactate would","Safely transferring nitrogen from muscle protein catabolism to the liver for urea synthesis","Delivering branched-chain amino acids to the liver for direct oxidation as fuel","Regenerating muscle glycogen by providing the liver with alanine as a glycogen precursor"],
+ ans:1, exp:"The glucose-alanine cycle has two functions: (1) maintaining blood glucose by providing alanine (from muscle glycogen-derived pyruvate) as a gluconeogenic substrate, and (2) transferring NITROGEN from muscle protein catabolism to the liver for disposal via the urea cycle. The alanine carries both carbon (for glucose) and nitrogen (for urea). The Cori cycle (lactate) only transfers carbon for glucose &#8212; it has no nitrogen component."},
+
+{sec:"s4", q:"A competitive athlete develops severe muscle soreness 48 hours after an intense workout. The biochemical explanation for the post-exercise muscle pain and the reason it resolves within 3 days involves:",
+ opts:["Muscle protein synthesis causes swelling that compresses nerve endings; resolution occurs as new proteins establish their structure","Lactate accumulation causes intracellular acidosis in muscle that inhibits enzyme function; resolution occurs as lactate is transported to the liver via the Cori cycle and reconverted to glucose","ATP depletion causes rigor-like contracture of muscle fibers; resolution occurs when mitochondrial oxidative phosphorylation recovers","Creatine phosphate depletion causes membrane instability; resolution occurs as dietary creatine replenishes creatine phosphate stores"],
+ ans:1, exp:"Intense anaerobic exercise causes massive lactate production, which creates local acidosis in muscle (low pH inhibits glycolytic enzymes and contraction). Pain results from this acidosis. Resolution occurs as lactate is gradually transported via blood to the liver, where it is reconverted to glucose via the Cori cycle (using energy from fatty acid oxidation). As lactate clears, pH normalizes, enzyme activity restores, and pain resolves &#8212; typically within 1&#8211;3 days."},
+
+// --- S5: HORMONAL CONTROL (5 Qs) ---
+{sec:"s5", q:"Glucagon and epinephrine both raise blood glucose by stimulating glycogenolysis via cAMP. However, they differ critically in their tissue selectivity. The key distinction is:",
+ opts:["Glucagon acts on liver and muscle phosphorylase; epinephrine acts on liver phosphorylase only","Glucagon acts on liver phosphorylase only; epinephrine acts on both liver and muscle phosphorylase","Both hormones act identically on liver and muscle but glucagon is more potent","Epinephrine acts on adipose tissue only; glucagon acts on liver and muscle simultaneously"],
+ ans:1, exp:"GLUCAGON acts on LIVER phosphorylase (via cAMP/PKA cascade) to release glucose into the blood, but does NOT affect muscle phosphorylase. EPINEPHRINE acts on BOTH liver AND muscle phosphorylase. In muscle, epinephrine-triggered glycogenolysis fuels local glycolysis (not blood glucose release, since muscle lacks G6Pase). In liver, it releases glucose to the bloodstream. This distinction is a frequently tested exam point."},
+
+{sec:"s5", q:"Cortisol increases gluconeogenesis through a specific mechanism that differs from the cAMP-based mechanism of glucagon and epinephrine. Cortisol elevates blood glucose by:",
+ opts:["Directly phosphorylating and activating pyruvate carboxylase and PEPCK via a cortisol-activated kinase","Inducing transcription of aminotransferases and key gluconeogenic enzymes (enhancing hepatic amino acid catabolism) while inhibiting glucose utilization in extrahepatic tissues","Activating glycogen phosphorylase in the liver via a cAMP-independent calcium-mediated mechanism","Stimulating the pancreatic alpha-cells to release more glucagon, which then acts on the liver"],
+ ans:1, exp:"Cortisol (a glucocorticoid from the adrenal CORTEX) acts by GENE INDUCTION (not rapid signaling): it induces transcription of aminotransferases (increasing hepatic amino acid catabolism to provide gluconeogenic substrates) and key gluconeogenic enzymes including PEPCK. Additionally, cortisol INHIBITS glucose utilization in extrahepatic tissues. These are genomic effects that take hours, distinguishing cortisol from the rapid cAMP effects of glucagon."},
+
+{sec:"s5", q:"Epinephrine is secreted in response to stress and acutely raises blood glucose. A patient taking a non-selective beta-blocker (which blocks epinephrine action in all tissues) develops hypoglycemia after prolonged exercise. This occurs because blocking epinephrine prevents:",
+ opts:["Glucagon release from alpha-cells, so the liver cannot respond to low glucose","Hepatic glycogenolysis and muscle glycogenolysis, reducing the normal exercise-induced rise in blood glucose","Insulin release from beta-cells, paradoxically causing excess insulin activity that lowers glucose","ACTH secretion from the pituitary, reducing cortisol-mediated gluconeogenesis during exercise"],
+ ans:1, exp:"Epinephrine normally stimulates glycogenolysis in BOTH liver (releasing glucose into blood) and muscle (fueling local glycolysis). Blocking epinephrine action prevents this exercise-triggered glycogen mobilization. Without epinephrine signaling, the liver does not release adequate glucose during sustained exercise, and muscle cannot access its own glycogen as readily. The result is hypoglycemia during or after exercise."},
+
+{sec:"s5", q:"Insulin lowers blood glucose in muscle and adipose tissue via a mechanism that is fundamentally different from its indirect effect on liver glucose uptake. The direct mechanism in muscle and adipose is:",
+ opts:["Insulin activates hexokinase transcription in muscle to permanently increase glucose phosphorylation capacity","Insulin triggers recruitment of GLUT-4 transporters from intracellular vesicles to the plasma membrane, increasing glucose uptake","Insulin opens GLUT-2 channels by phosphorylating their gating domain in a manner specific to peripheral tissues","Insulin activates membrane-bound ATP synthase in muscle mitochondria, indirectly increasing glucose consumption for ATP production"],
+ ans:1, exp:"In muscle and adipose tissue, insulin acts by triggering translocation of GLUT-4 glucose transporter proteins from intracellular storage vesicles to the plasma membrane. This rapidly increases the number of glucose channels on the cell surface, facilitating glucose uptake. This is a post-translational mechanism (moving existing proteins) rather than transcriptional. The liver, by contrast, uses GLUT-2 which is always present and open, so insulin does not directly affect hepatic glucose uptake."},
+
+{sec:"s5", q:"A patient with impaired pituitary function (hypopituitarism) is found to have increased glucose tolerance. The connection between pituitary hormone deficiency and improved insulin sensitivity is:",
+ opts:["Deficient ACTH leads to reduced cortisol secretion from the adrenal cortex, removing the insulin-antagonizing effect of cortisol","Deficient ADH reduces water retention, indirectly lowering blood glucose concentration","Deficient TSH reduces thyroid hormone, which normally inhibits insulin receptor signaling","Deficient FSH reduces estrogen, which normally competes with insulin for receptor binding"],
+ ans:0, exp:"The anterior pituitary secretes ACTH, which stimulates the adrenal CORTEX to produce cortisol. Growth hormone from the pituitary also has insulin-antagonizing effects. In hypopituitarism, reduced ACTH &#8594; reduced cortisol &#8594; removal of cortisol-mediated insulin antagonism. Also, reduced growth hormone reduces its glucose-sparing effects. The net result is improved insulin sensitivity and increased glucose tolerance."},
+
+// --- S6: GLUCOKINASE & INSULIN (4 Qs) ---
+{sec:"s6", q:"Glucokinase in the liver has a much higher Km for glucose than hexokinase. The practical consequence of this kinetic property in the portal circulation after a meal is:",
+ opts:["Glucokinase is saturated at fasting glucose levels, ensuring constant hepatic glucose phosphorylation like hexokinase","Glucokinase activity increases proportionally with rising portal glucose concentrations, enabling the liver to handle large post-meal glucose loads","Glucokinase competes with hexokinase for glucose at all concentrations, making both equally important","Glucokinase is inactive at portal glucose concentrations above 10 mmol/L due to product inhibition by G6P"],
+ ans:1, exp:"Glucokinase has a HIGH Km (low affinity), meaning it is not saturated at normal fasting glucose concentrations. However, as portal glucose rises after a carbohydrate meal (to ~20 mmol/L), glucokinase activity increases proportionally. This allows the liver to phosphorylate and retain LARGE AMOUNTS of glucose specifically after meals, directing the G6P excess into glycogen synthesis and fatty acid synthesis. It is also NOT inhibited by its product G6P, unlike hexokinase."},
+
+{sec:"s6", q:"The sulfonylurea drugs (tolbutamide, glyburide) stimulate insulin secretion from pancreatic B-islet cells and are used in Type 2 diabetes. Their mechanism directly mimics one step of the glucose-sensing pathway. That step is:",
+ opts:["They activate glucokinase, increasing glucose phosphorylation and therefore ATP production","They directly close ATP-sensitive K+ channels in the B-islet cell membrane, triggering depolarization without requiring ATP elevation","They open voltage-gated Ca2+ channels directly, bypassing both the K+ channel and depolarization steps","They mimic insulin and activate its receptor on B-islet cells, creating a positive feedback loop"],
+ ans:1, exp:"Sulfonylurea drugs DIRECTLY CLOSE the ATP-sensitive K+ channels in B-islet cell membranes. This mimics the effect of high intracellular ATP (which glucose metabolism normally generates). Channel closure &#8594; membrane depolarization &#8594; voltage-gated Ca2+ channels open &#8594; Ca2+ influx &#8594; insulin exocytosis. The drugs bypass the need for glucose or elevated ATP to trigger this cascade."},
+
+{sec:"s6", q:"At normal peripheral blood glucose concentrations of 4.5 to 5.5 mmol/L, the liver is a net producer of glucose. As post-meal blood glucose rises above this range, hepatic behavior switches. The concentration at which net hepatic glucose output ceases and uptake begins is:",
+ opts:["At 4.5 mmol/L, since this is the Km of glucokinase for glucose","As portal glucose rises above normal (above ~5.5 mmol/L), glucokinase begins net glucose uptake, limiting peripheral blood glucose to 8-9 mmol/L","At exactly 10 mmol/L, which triggers glucokinase and simultaneously activates glycogen synthase","At 20 mmol/L, when portal glucose reaches its maximum after a large meal"],
+ ans:1, exp:"At normal fasting peripheral glucose (4.5&#8211;5.5 mmol/L), the liver produces glucose via glycogenolysis and gluconeogenesis. As portal glucose rises after a meal (activated glucokinase increases G6P production), the liver switches to net glucose UPTAKE. The liver acts as a buffer, so while portal glucose may reach 20 mmol/L, glucose leaving the liver into peripheral circulation does not normally exceed 8&#8211;9 mmol/L."},
+
+{sec:"s6", q:"Glucokinase is absent from the liver of ruminants (cows, sheep). This species-specific absence reflects an important metabolic difference. The logical basis for this absence is:",
+ opts:["Ruminants have a more active hexokinase that compensates for the absence of glucokinase","Ruminants absorb very little glucose from the intestine because rumen bacteria ferment carbohydrates to volatile fatty acids, so there is no large post-meal glucose surge to handle","Ruminants have a higher renal threshold for glucose, making hepatic glucose handling by glucokinase unnecessary","Ruminants use galactose rather than glucose as their primary circulating fuel, making glucose-specific kinases unnecessary"],
+ ans:1, exp:"Ruminants (cows, sheep) have rumen bacteria that ferment dietary carbohydrates to volatile fatty acids (propionate, acetate, butyrate) BEFORE absorption. Very little intact glucose reaches the portal circulation from the intestine. Therefore, there is no large post-meal glucose surge for the liver to handle, making glucokinase (which specifically responds to high post-meal glucose) unnecessary in this species."},
+
+// --- S7: CLINICAL (4 Qs) ---
+{sec:"s7", q:"A poorly controlled type 2 diabetic patient with fasting blood glucose of 14 mmol/L is found to have glucose in his urine. The mechanism responsible for glucosuria at this blood glucose level is:",
+ opts:["Insulin resistance in renal tubular cells impairs the active glucose transporter, reducing reabsorption","The glomerular filtrate contains more glucose than the tubular reabsorption system can handle at its maximum rate of ~2 mmol/min","Glucosuria occurs at any blood glucose above 5.5 mmol/L in diabetic patients because of glomerular hyperfiltration","Excess glucose in blood osmotically draws water into the filtrate, washing glucose out passively despite normal reabsorption"],
+ ans:1, exp:"The renal tubular active transport system can reabsorb glucose at a maximum rate of ~2 mmol/min. The RENAL THRESHOLD is ~10 mmol/L of blood glucose. When blood glucose exceeds this threshold (as in poorly controlled diabetes), the glomerular filtrate contains more glucose per minute than the tubular system can reabsorb. The overflow appears in the urine as glucosuria. At 14 mmol/L, this patient is well above the renal threshold."},
+
+{sec:"s7", q:"Premature and low-birth-weight infants are highly susceptible to severe hypoglycemia compared to term infants. The two specific metabolic limitations that explain this vulnerability are:",
+ opts:["Immature glucokinase expression and absent GLUT-2 transporters prevent glucose sensing in the liver","Incompletely developed gluconeogenic enzymes and insufficient adipose tissue to provide fatty acids and glycerol for gluconeogenesis","Absent glycogen stores and inability to absorb glucose from breast milk due to immature intestinal enzymes","Reduced hepatic PEPCK activity and absent glucose-6-phosphatase until 3 months of age"],
+ ans:1, exp:"Premature infants are vulnerable to hypoglycemia for TWO reasons: (1) Gluconeogenic enzymes are not yet fully developed at birth, limiting the capacity to synthesize glucose from non-carbohydrate precursors; (2) They have minimal adipose tissue, providing neither the NEFAs needed to power gluconeogenesis (as ATP source) nor the glycerol needed as a gluconeogenic substrate. Both limitations reduce the ability to maintain blood glucose between feedings."},
+
+{sec:"s7", q:"The glucose tolerance test (GTT) administers a defined glucose dose and measures the return to baseline blood glucose. A normal result requires blood glucose to return to baseline within 2 hours. The specific mechanisms that allow a normal individual to achieve this rapid normalization are:",
+ opts:["Glucagon rapidly stimulates glycogen synthesis in liver within minutes, directly removing circulating glucose","Insulin promotes GLUT-4 recruitment in muscle and adipose, hepatic glycogen synthesis begins, and gluconeogenesis is suppressed, all cooperating to clear the glucose load","The renal threshold is lowered temporarily after an oral glucose load, allowing glucosuria to clear excess glucose rapidly","Growth hormone activates glucose oxidation in muscle by inducing GLUT-4 translocation within the first hour after the glucose load"],
+ ans:1, exp:"After an oral glucose load, blood glucose rises, triggering: (1) insulin release (via glucokinase/ATP/K+ channel cascade in B-islet cells), (2) insulin recruits GLUT-4 into muscle and adipose membranes &#8594; increased glucose uptake, (3) liver increases glycogen synthesis and fatty acid synthesis, (4) gluconeogenesis is suppressed by insulin. Together, these mechanisms normalize blood glucose within 2 hours in healthy individuals."},
+
+{sec:"s7", q:"Very low carbohydrate diets (&lt;20 g/day) produce weight loss partly through an obligatory increase in gluconeogenesis. The thermodynamic reason this gluconeogenesis contributes to weight loss is:",
+ opts:["Gluconeogenesis requires NADH which depletes the cytosolic NADH pool and prevents fatty acid synthesis, forcing fat to be mobilized","Gluconeogenesis has a high ATP cost that must be met by fatty acid beta-oxidation, resulting in net consumption of fat stores to power glucose synthesis","The amino acids consumed in gluconeogenesis cannot be stored as fat, so dietary protein is completely wasted rather than stored","Increased gluconeogenesis suppresses appetite via a direct feedback from OAA to the hypothalamic satiety center"],
+ ans:1, exp:"Synthesizing one molecule of glucose from pyruvate costs ~6 ATP equivalents. When dietary carbohydrate is severely restricted but glucose demand continues (especially for the brain), the liver must run gluconeogenesis at a high rate from amino acids. The ATP required for this process must come from FATTY ACID BETA-OXIDATION. Increased fat oxidation to power gluconeogenesis results in net mobilization and consumption of adipose fat stores, producing weight loss."}
+
+];
+
+const TOTAL = ALL.length;
+const state = {};
+
+function buildMCQ(indices, cid) {
+  const c = document.getElementById(cid);
+  if (!c) return;
+  c.innerHTML = "";
+  const L = ["A","B","C","D"];
+  indices.forEach(function(gi) {
+    const q = ALL[gi];
+    let h = `<div class="mcq-card"><div class="mcq-q"><span class="qnum">Q${gi+1}</span>${q.q}</div><div class="mcq-opts">`;
+    q.opts.forEach(function(o, ai) {
+      h += `<div class="mcq-opt" id="opt-${cid}-${gi}-${ai}" onclick="pick(${gi},'${cid}',${ai})"><span class="opt-letter">${L[ai]}</span><span>${o}</span></div>`;
+    });
+    h += `</div><div class="mcq-explain" id="exp-${cid}-${gi}"><div class="label">&#10003; EXPLANATION</div>${q.exp}</div></div>`;
+    c.insertAdjacentHTML("beforeend", h);
+    if (state[gi] !== undefined) revealOpts(gi, cid, state[gi]);
+  });
+}
+
+function pick(gi, cid, ai) {
+  if (state[gi] !== undefined) return;
+  state[gi] = ai;
+  revealOpts(gi, cid, ai);
+  if (cid !== "mcq-full") revealOpts(gi, "mcq-full", ai);
+  updateScore();
+}
+
+function revealOpts(gi, cid, ai) {
+  const q = ALL[gi];
+  for (let i = 0; i < q.opts.length; i++) {
+    const el = document.getElementById(`opt-${cid}-${gi}-${i}`);
+    if (!el) continue;
+    el.classList.remove("correct","wrong","revealed-correct");
+    if (i === q.ans) el.classList.add(ai === q.ans ? "correct" : "revealed-correct");
+    else if (i === ai) el.classList.add("wrong");
+  }
+  const exp = document.getElementById(`exp-${cid}-${gi}`);
+  if (exp) exp.classList.add("show");
+}
+
+function updateScore() {
+  let correct = 0;
+  Object.entries(state).forEach(([gi, ai]) => { if (ALL[gi].ans === +ai) correct++; });
+  const el = document.getElementById("full-score");
+  if (el) el.textContent = correct + " / " + TOTAL;
+}
+
+function resetAll() {
+  Object.keys(state).forEach(k => delete state[k]);
+  buildSectionMCQs();
+  buildFullQuiz();
+  updateScore();
+}
+
+function buildSectionMCQs() {
+  const groups = {s1:[],s2:[],s3:[],s4:[],s5:[],s6:[],s7:[]};
+  ALL.forEach((q, i) => { if (groups[q.sec]) groups[q.sec].push(i); });
+  Object.entries(groups).forEach(([sec, idx]) => buildMCQ(idx, "mcq-" + sec));
+}
+
+function buildFullQuiz() {
+  buildMCQ(ALL.map((_, i) => i), "mcq-full");
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if (id === "s8") { buildFullQuiz(); updateScore(); }
+}
+
+function toggleCard(id) {
+  document.getElementById(id).classList.toggle("collapsed");
+}
+
+(function(){
+  const cv = document.getElementById("bg-canvas");
+  const ctx = cv.getContext("2d");
+  let W, H, nodes = [];
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  resize(); window.addEventListener("resize", resize);
+  for (let i = 0; i < 55; i++) nodes.push({x:Math.random()*1920,y:Math.random()*1080,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,r:Math.random()*1.4+.4});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    nodes.forEach(n => {
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<0||n.x>W) n.vx*=-1;
+      if(n.y<0||n.y>H) n.vy*=-1;
+      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(245,158,11,.18)"; ctx.fill();
+    });
+    nodes.forEach((a,i) => nodes.slice(i+1).forEach(b => {
+      const d = Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<140){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(245,158,11,${0.05*(1-d/140)})`; ctx.lineWidth=.5; ctx.stroke(); }
+    }));
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+window.addEventListener("scroll", () => {
+  const el = document.documentElement;
+  const pct = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+  document.getElementById("progress").style.width = pct + "%";
+  document.getElementById("scrollTop").classList.toggle("visible", el.scrollTop > 400);
+});
+
+buildSectionMCQs();
+</script>
+</body>
+</html>
